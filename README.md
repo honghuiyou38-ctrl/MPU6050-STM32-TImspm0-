@@ -41,11 +41,14 @@
 例如显示363°：
 则1.0080 × 360 ÷ 363 ≈ 0.9997
 那么就改为
+
 #define MPU6050_GYRO_GAIN_Z  0.9997f
+
 建议尝试多次掐头去尾取平均值作为M带入计算。
 
 ### 2.调整Yaw静止漂移
 参数：
+
 #define GYRO_Z_RATE_DEADBAND_DPS 0.10f
 
 作用：Z轴角速度小于这个值时，直接当作0。
@@ -56,6 +59,7 @@
 
 ### 3.调整Z轴零偏跟踪速度
 参数：
+
 #define GYRO_BIAS_TRACK_ALPHA_Z 0.020f
 
 作用：板子静止后，自动跟踪陀螺仪Z轴零偏。
@@ -66,6 +70,7 @@
 
 ### 4.调整静止判断角速度
 参数：
+
 #define GYRO_STATIONARY_RATE_DPS 0.35f
 
 三个轴角速度都小于这个值，才可能判定为静止。
@@ -76,6 +81,7 @@
 
 ### 5.调整进入静止状态的时间
 参数：
+
 #define GYRO_STATIONARY_SAMPLES 40U
 
 当前更新频率200Hz，40次约等于0.2秒。
@@ -83,6 +89,7 @@
 防止短暂停顿被误判静止：增加到 80～150
 
 推荐设为：
+
 #define GYRO_STATIONARY_SAMPLES 80U
 
 也就是静止约0.4秒后才开始跟踪零偏，通常更可靠。
@@ -90,6 +97,7 @@
 
 ### 6. 调整开机校准精度
 参数：
+
 #define MPU6050_CALIBRATION_SAMPLES 1000U
 
 当前1000次，校准大约2秒
@@ -101,6 +109,7 @@
 如果Pitch或Roll角度整体偏大或偏小，调整：
 
 #define MPU6050_PITCH_OUTPUT_GAIN 1.0f
+
 #define MPU6050_ROLL_OUTPUT_GAIN  1.0f
 
 计算方法相同：
@@ -114,6 +123,7 @@
 参数：
 
 #define MAHONY_TWO_KP_MOVING 2.0f
+
 #define MAHONY_TWO_KP_STILL  8.0f
 
 MAHONY_TWO_KP_MOVING增大：Pitch/Roll修正更快，但抖动可能增加
